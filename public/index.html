@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ur" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Madani Walfere Management System</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- App Stylesheet -->
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<!-- ══════════════════════════════════
+     SIDEBAR
+══════════════════════════════════ -->
+<aside class="sidebar">
+
+  <!-- Logo -->
+  <div class="logo">
+    <div class="logo-icon">💊</div>
+    <div>
+      <div class="logo-text">Madani Walfere</div>
+      <div class="logo-sub">Management System</div>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="nav-section">Main</div>
+    <div class="nav-item" data-page="dashboard"  onclick="navigate('dashboard')">
+      <span class="icon">📊</span> Dashboard
+    </div>
+    <div class="nav-item" data-page="billing" onclick="navigate('billing')">
+      <span class="icon">🧾</span> Naya Bill / Billing
+    </div>
+
+    <div class="nav-section">Inventory</div>
+    <div class="nav-item" data-page="medicines" onclick="navigate('medicines')">
+      <span class="icon">💊</span> Medicines
+      <span class="nav-badge hidden" id="lowStockBadge">0</span>
+    </div>
+    <div class="nav-item" data-page="purchases" onclick="navigate('purchases')">
+      <span class="icon">📦</span> Purchase / Stock In
+    </div>
+
+    <div class="nav-section">Records</div>
+    <div class="nav-item" data-page="customers" onclick="navigate('customers')">
+      <span class="icon">👥</span> Customers
+    </div>
+    <div class="nav-item" data-page="suppliers" onclick="navigate('suppliers')">
+      <span class="icon">🏭</span> Suppliers
+    </div>
+    <div class="nav-item" data-page="sales" onclick="navigate('sales')">
+      <span class="icon">📋</span> Sales History
+    </div>
+
+    <div class="nav-section">Reports</div>
+    <div class="nav-item" data-page="report-daily" onclick="navigate('report-daily')">
+      <span class="icon">📅</span> Daily Report
+    </div>
+    <div class="nav-item" data-page="report-monthly" onclick="navigate('report-monthly')">
+      <span class="icon">📈</span> Monthly Report
+    </div>
+    <div class="nav-item" data-page="report-stock" onclick="navigate('report-stock')">
+      <span class="icon">📦</span> Stock Report
+    </div>
+    <div class="nav-item" data-page="report-expired" onclick="navigate('report-expired')">
+      <span class="icon">⚠️</span> Expired Medicines
+    </div>
+  </nav>
+
+  <div class="sidebar-footer">v2.0 — Madani Walfere</div>
+</aside>
+
+<!-- ══════════════════════════════════
+     MAIN AREA
+══════════════════════════════════ -->
+<div class="main">
+
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="topbar-title" id="pageTitle">Dashboard</div>
+    <div class="topbar-right">
+      <div class="topbar-date" id="topbarDate"></div>
+    </div>
+  </header>
+
+  <!-- Page Content -->
+  <div class="page-content" id="pageContent">
+    <div class="loader"><div class="spinner"></div></div>
+  </div>
+
+</div>
+
+<!-- Modal Mount Point -->
+<div id="modal-container"></div>
+
+<!-- ══════════════════════════════════
+     SCRIPTS  (order matters)
+══════════════════════════════════ -->
+<script src="/js/api.js"></script>
+<script src="/js/ui.js"></script>
+<script src="/js/app.js"></script>
+
+</body>
+</html>
